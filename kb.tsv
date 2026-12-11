@@ -1,0 +1,13 @@
+label	queue	cues	article
+dropped_calls	network	dropped calls|dropping calls|calls keep dropping|calls cutting|calls are dropping	Please tell us where the call disconnected and whether it happens with several contacts.
+mobile_data	network	slow data|mobile data|data connection|data speed|slow internet	Check whether mobile data is enabled and tell us whether the same page loads on Wi-Fi.
+poor_signal	network	poor reception|weak signal|signal strength|no signal|poor signal	Please share the approximate area and whether reception improves outdoors.
+unexpected_charge	billing	unexpected charge|extra charge|overcharged|charged twice|billing discrepancy	Open your itemized bill and identify the unfamiliar line item and billing period.
+payment	billing	payment|pay my bill|pay the bill|autopay	Please check the payment status in your account before making another payment.
+sim	account_sim	sim card|esim|sim activation|activate my sim	Check whether the device recognizes the SIM and share the displayed error message.
+login	account_sim	password|log in|login|locked out|sign in	Use the password recovery option in the official account portal.
+roaming	roaming	roaming|traveling abroad|international travel|travelling abroad	Please confirm the destination and check the roaming allowance in your plan before enabling roaming.
+change_plan	plan	change my plan|upgrade my plan|switch plans|different plan|change plans|upgrade my current plan	Compare the proposed plan with your current allowance and confirm the effective date before switching.
+hotspot	technical	hotspot|tethering	Check whether personal hotspot is enabled and whether a second device can see its network.
+voicemail	technical	voicemail|voice mail	Open voicemail settings and tell us whether the issue affects playback or recording.
+wifi	technical	wi-fi calling|wifi calling|wi fi calling	Check whether Wi-Fi calling is enabled and whether the device is connected to Wi-Fi.

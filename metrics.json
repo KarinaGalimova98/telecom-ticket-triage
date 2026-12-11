@@ -1,0 +1,86 @@
+{
+  "seed": 41,
+  "train_rows": 3193,
+  "test_rows": 767,
+  "class_counts": {
+    "dropped_calls": 330,
+    "login": 330,
+    "sim": 330,
+    "roaming": 330,
+    "voicemail": 330,
+    "mobile_data": 330,
+    "change_plan": 330,
+    "unexpected_charge": 330,
+    "hotspot": 330,
+    "payment": 330,
+    "poor_signal": 330,
+    "wifi": 330
+  },
+  "test_classes": {
+    "dropped_calls": 55,
+    "login": 61,
+    "sim": 55,
+    "roaming": 57,
+    "voicemail": 60,
+    "mobile_data": 72,
+    "change_plan": 56,
+    "unexpected_charge": 82,
+    "hotspot": 64,
+    "payment": 64,
+    "poor_signal": 69,
+    "wifi": 72
+  },
+  "split_digest": "f3764c2e57176b31699feaefda4e759c438e49da7e560e902ac3c9a68a31aae7",
+  "baseline": {
+    "sub_intent_macro_f1": 0.9842930327948828,
+    "intent_macro_f1": 0.9884631705434423,
+    "confusions": [
+      [
+        "dropped_calls -> poor_signal",
+        1
+      ],
+      [
+        "roaming -> wifi",
+        1
+      ],
+      [
+        "mobile_data -> unexpected_charge",
+        1
+      ],
+      [
+        "hotspot -> unexpected_charge",
+        1
+      ],
+      [
+        "hotspot -> change_plan",
+        1
+      ]
+    ]
+  },
+  "transformer": {
+    "sub_intent_macro_f1": 0.9668836458944535,
+    "intent_macro_f1": 0.9720145053609258,
+    "confusions": [
+      [
+        "hotspot -> login",
+        4
+      ],
+      [
+        "unexpected_charge -> mobile_data",
+        3
+      ],
+      [
+        "dropped_calls -> mobile_data",
+        2
+      ],
+      [
+        "unexpected_charge -> login",
+        2
+      ],
+      [
+        "hotspot -> mobile_data",
+        2
+      ]
+    ]
+  }
+}

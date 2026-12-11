@@ -1,0 +1,749 @@
+{
+  "metrics": {
+    "cases": 26,
+    "entity_exact_f1": 1.0,
+    "entity_counts": [
+      13,
+      0,
+      0
+    ],
+    "latency_p95_ms_single_cpu_run": 1.6351750236935914,
+    "drafts_issued": 12,
+    "correct_article_on_issued": 12,
+    "verbatim_supported": 12,
+    "unknown_abstained": 2,
+    "recall@1": 0.75,
+    "recall@3": 0.75,
+    "urgency_macro_f1": 1.0,
+    "sentiment_macro_f1": 1.0,
+    "sub_intent_macro_f1": 0.7087301587301588
+  },
+  "examples": [
+    {
+      "gold": {
+        "label": "dropped_calls",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "message": "I'm annoyed that my calls keep dropping on this [device:iPhone 12]."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "dropped_calls",
+        "route": "network",
+        "confidence": 0.655,
+        "urgency": "normal",
+        "sentiment": "negative",
+        "entities": [
+          {
+            "text": "iPhone 12",
+            "start": 48,
+            "end": 57,
+            "type": "device"
+          }
+        ],
+        "hits": [
+          {
+            "id": "dropped_calls",
+            "score": 0.816
+          }
+        ],
+        "source": "dropped_calls",
+        "draft": "Please tell us where the call disconnected and whether it happens with several contacts."
+      }
+    },
+    {
+      "gold": {
+        "label": "dropped_calls",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "The conversation cuts off halfway through a call."
+      },
+      "output": {
+        "intent": "technical",
+        "sub_intent": "voicemail",
+        "route": "manual_review",
+        "confidence": 0.115,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "mobile_data",
+        "sentiment": "negative",
+        "urgency": "high",
+        "message": "This is urgent. The [service:mobile data] on my [device:Pixel 7] is terribly slow [period:today]. I'm upset."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "mobile_data",
+        "route": "network",
+        "confidence": 0.606,
+        "urgency": "high",
+        "sentiment": "negative",
+        "entities": [
+          {
+            "text": "mobile data",
+            "start": 20,
+            "end": 31,
+            "type": "service"
+          },
+          {
+            "text": "Pixel 7",
+            "start": 38,
+            "end": 45,
+            "type": "device"
+          },
+          {
+            "text": "today",
+            "start": 63,
+            "end": 68,
+            "type": "period"
+          }
+        ],
+        "hits": [
+          {
+            "id": "mobile_data",
+            "score": 0.706
+          }
+        ],
+        "source": "mobile_data",
+        "draft": "Check whether mobile data is enabled and tell us whether the same page loads on Wi-Fi."
+      }
+    },
+    {
+      "gold": {
+        "label": "mobile_data",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "Apps only load when I'm connected to my home router."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "login",
+        "route": "manual_review",
+        "confidence": 0.144,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [
+          {
+            "id": "wifi",
+            "score": 0.117
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "poor_signal",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "One bar of signal outdoors [period:since yesterday]."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "poor_signal",
+        "route": "network",
+        "confidence": 0.317,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "since yesterday",
+            "start": 27,
+            "end": 42,
+            "type": "period"
+          }
+        ],
+        "hits": [
+          {
+            "id": "poor_signal",
+            "score": 0.529
+          }
+        ],
+        "source": "poor_signal",
+        "draft": "Please share the approximate area and whether reception improves outdoors."
+      }
+    },
+    {
+      "gold": {
+        "label": "poor_signal",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "message": "Terrible reception at my house."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "poor_signal",
+        "route": "manual_review",
+        "confidence": 0.166,
+        "urgency": "normal",
+        "sentiment": "negative",
+        "entities": [],
+        "hits": [
+          {
+            "id": "poor_signal",
+            "score": 0.299
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "unexpected_charge",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "message": "I am angry about an unexpected charge on the invoice."
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "unexpected_charge",
+        "route": "billing",
+        "confidence": 0.318,
+        "urgency": "normal",
+        "sentiment": "negative",
+        "entities": [],
+        "hits": [
+          {
+            "id": "unexpected_charge",
+            "score": 0.381
+          }
+        ],
+        "source": "unexpected_charge",
+        "draft": "Open your itemized bill and identify the unfamiliar line item and billing period."
+      }
+    },
+    {
+      "gold": {
+        "label": "unexpected_charge",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "My statement lists the same fee twice."
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "unexpected_charge",
+        "route": "manual_review",
+        "confidence": 0.217,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [
+          {
+            "id": "unexpected_charge",
+            "score": 0.165
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "payment",
+        "sentiment": "neutral",
+        "urgency": "high",
+        "message": "I need to pay my bill immediately."
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "payment",
+        "route": "billing",
+        "confidence": 0.892,
+        "urgency": "high",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [
+          {
+            "id": "payment",
+            "score": 0.392
+          }
+        ],
+        "source": "payment",
+        "draft": "Please check the payment status in your account before making another payment."
+      }
+    },
+    {
+      "gold": {
+        "label": "payment",
+        "sentiment": "positive",
+        "urgency": "low",
+        "message": "Thanks, just wondering how to set up autopay."
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "payment",
+        "route": "manual_review",
+        "confidence": 0.191,
+        "urgency": "low",
+        "sentiment": "positive",
+        "entities": [],
+        "hits": [
+          {
+            "id": "payment",
+            "score": 0.196
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "sim",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "My [device:Galaxy S22] says no SIM card detected."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "sim",
+        "route": "account_sim",
+        "confidence": 0.791,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "Galaxy S22",
+            "start": 3,
+            "end": 13,
+            "type": "device"
+          }
+        ],
+        "hits": [
+          {
+            "id": "sim",
+            "score": 0.55
+          }
+        ],
+        "source": "sim",
+        "draft": "Check whether the device recognizes the SIM and share the displayed error message."
+      }
+    },
+    {
+      "gold": {
+        "label": "sim",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "The replacement chip won't activate."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "sim",
+        "route": "manual_review",
+        "confidence": 0.132,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [
+          {
+            "id": "sim",
+            "score": 0.159
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "login",
+        "sentiment": "negative",
+        "urgency": "high",
+        "message": "I'm frustrated and locked out of the account."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "login",
+        "route": "manual_review",
+        "confidence": 0.18,
+        "urgency": "high",
+        "sentiment": "negative",
+        "entities": [],
+        "hits": [
+          {
+            "id": "login",
+            "score": 0.265
+          },
+          {
+            "id": "payment",
+            "score": 0.11
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "login",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "The portal rejects my password."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "login",
+        "route": "account_sim",
+        "confidence": 0.918,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [
+          {
+            "id": "login",
+            "score": 0.427
+          }
+        ],
+        "source": "login",
+        "draft": "Use the password recovery option in the official account portal."
+      }
+    },
+    {
+      "gold": {
+        "label": "roaming",
+        "sentiment": "neutral",
+        "urgency": "low",
+        "message": "No rush, does [service:roaming] include Spain?"
+      },
+      "output": {
+        "intent": "roaming",
+        "sub_intent": "roaming",
+        "route": "roaming",
+        "confidence": 0.56,
+        "urgency": "low",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "roaming",
+            "start": 14,
+            "end": 21,
+            "type": "service"
+          }
+        ],
+        "hits": [
+          {
+            "id": "roaming",
+            "score": 0.503
+          }
+        ],
+        "source": "roaming",
+        "draft": "Please confirm the destination and check the roaming allowance in your plan before enabling roaming."
+      }
+    },
+    {
+      "gold": {
+        "label": "roaming",
+        "sentiment": "positive",
+        "urgency": "normal",
+        "message": "Thanks for helping me use my phone overseas."
+      },
+      "output": {
+        "intent": "technical",
+        "sub_intent": "hotspot",
+        "route": "manual_review",
+        "confidence": 0.124,
+        "urgency": "normal",
+        "sentiment": "positive",
+        "entities": [],
+        "hits": [
+          {
+            "id": "login",
+            "score": 0.201
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "change_plan",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "I want to switch plans [period:today]."
+      },
+      "output": {
+        "intent": "plan",
+        "sub_intent": "change_plan",
+        "route": "plan",
+        "confidence": 0.367,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "today",
+            "start": 23,
+            "end": 28,
+            "type": "period"
+          }
+        ],
+        "hits": [
+          {
+            "id": "change_plan",
+            "score": 0.289
+          }
+        ],
+        "source": "change_plan",
+        "draft": "Compare the proposed plan with your current allowance and confirm the effective date before switching."
+      }
+    },
+    {
+      "gold": {
+        "label": "change_plan",
+        "sentiment": "positive",
+        "urgency": "low",
+        "message": "I appreciate your help. Whenever you can, show me a cheaper package."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "login",
+        "route": "manual_review",
+        "confidence": 0.155,
+        "urgency": "low",
+        "sentiment": "positive",
+        "entities": [],
+        "hits": [],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "hotspot",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "message": "I'm annoyed my laptop cannot see my [service:hotspot]."
+      },
+      "output": {
+        "intent": "technical",
+        "sub_intent": "hotspot",
+        "route": "technical",
+        "confidence": 0.884,
+        "urgency": "normal",
+        "sentiment": "negative",
+        "entities": [
+          {
+            "text": "hotspot",
+            "start": 36,
+            "end": 43,
+            "type": "service"
+          }
+        ],
+        "hits": [
+          {
+            "id": "hotspot",
+            "score": 0.479
+          }
+        ],
+        "source": "hotspot",
+        "draft": "Check whether personal hotspot is enabled and whether a second device can see its network."
+      }
+    },
+    {
+      "gold": {
+        "label": "hotspot",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "Tethering stopped [period:for two days]."
+      },
+      "output": {
+        "intent": "account_sim",
+        "sub_intent": "login",
+        "route": "manual_review",
+        "confidence": 0.133,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "for two days",
+            "start": 18,
+            "end": 30,
+            "type": "period"
+          }
+        ],
+        "hits": [
+          {
+            "id": "hotspot",
+            "score": 0.239
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "voicemail",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "I can't play the [service:voicemail] recording."
+      },
+      "output": {
+        "intent": "technical",
+        "sub_intent": "voicemail",
+        "route": "technical",
+        "confidence": 0.562,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "voicemail",
+            "start": 17,
+            "end": 26,
+            "type": "service"
+          }
+        ],
+        "hits": [
+          {
+            "id": "voicemail",
+            "score": 0.449
+          }
+        ],
+        "source": "voicemail",
+        "draft": "Open voicemail settings and tell us whether the issue affects playback or recording."
+      }
+    },
+    {
+      "gold": {
+        "label": "voicemail",
+        "sentiment": "negative",
+        "urgency": "normal",
+        "message": "It is frustrating that callers cannot leave a message."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "poor_signal",
+        "route": "manual_review",
+        "confidence": 0.127,
+        "urgency": "normal",
+        "sentiment": "negative",
+        "entities": [],
+        "hits": [
+          {
+            "id": "sim",
+            "score": 0.159
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "wifi",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "Does [service:Wi-Fi calling] work on [device:Android]?"
+      },
+      "output": {
+        "intent": "technical",
+        "sub_intent": "wifi",
+        "route": "technical",
+        "confidence": 0.947,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [
+          {
+            "text": "Wi-Fi calling",
+            "start": 5,
+            "end": 18,
+            "type": "service"
+          },
+          {
+            "text": "Android",
+            "start": 27,
+            "end": 34,
+            "type": "device"
+          }
+        ],
+        "hits": [
+          {
+            "id": "wifi",
+            "score": 0.905
+          },
+          {
+            "id": "mobile_data",
+            "score": 0.138
+          }
+        ],
+        "source": "wifi",
+        "draft": "Check whether Wi-Fi calling is enabled and whether the device is connected to Wi-Fi."
+      }
+    },
+    {
+      "gold": {
+        "label": "wifi",
+        "sentiment": "positive",
+        "urgency": "low",
+        "message": "Thanks! No rush, can I make calls over my wireless router?"
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "unexpected_charge",
+        "route": "manual_review",
+        "confidence": 0.161,
+        "urgency": "low",
+        "sentiment": "positive",
+        "entities": [],
+        "hits": [
+          {
+            "id": "dropped_calls",
+            "score": 0.642
+          }
+        ],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "unknown",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "What ingredients do I need for pancakes?"
+      },
+      "output": {
+        "intent": "billing",
+        "sub_intent": "payment",
+        "route": "manual_review",
+        "confidence": 0.131,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    },
+    {
+      "gold": {
+        "label": "unknown",
+        "sentiment": "neutral",
+        "urgency": "normal",
+        "message": "I have a question."
+      },
+      "output": {
+        "intent": "network",
+        "sub_intent": "mobile_data",
+        "route": "manual_review",
+        "confidence": 0.137,
+        "urgency": "normal",
+        "sentiment": "neutral",
+        "entities": [],
+        "hits": [],
+        "source": null,
+        "draft": "Could you describe the affected service and the symptom in more detail?"
+      }
+    }
+  ]
+}

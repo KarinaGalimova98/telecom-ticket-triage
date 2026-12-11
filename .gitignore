@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.venv/
+telecom_200k.csv

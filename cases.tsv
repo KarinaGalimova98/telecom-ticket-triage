@@ -1,0 +1,27 @@
+label	sentiment	urgency	message
+dropped_calls	negative	normal	I'm annoyed that my calls keep dropping on this [device:iPhone 12].
+dropped_calls	neutral	normal	The conversation cuts off halfway through a call.
+mobile_data	negative	high	This is urgent. The [service:mobile data] on my [device:Pixel 7] is terribly slow [period:today]. I'm upset.
+mobile_data	neutral	normal	Apps only load when I'm connected to my home router.
+poor_signal	neutral	normal	One bar of signal outdoors [period:since yesterday].
+poor_signal	negative	normal	Terrible reception at my house.
+unexpected_charge	negative	normal	I am angry about an unexpected charge on the invoice.
+unexpected_charge	neutral	normal	My statement lists the same fee twice.
+payment	neutral	high	I need to pay my bill immediately.
+payment	positive	low	Thanks, just wondering how to set up autopay.
+sim	neutral	normal	My [device:Galaxy S22] says no SIM card detected.
+sim	neutral	normal	The replacement chip won't activate.
+login	negative	high	I'm frustrated and locked out of the account.
+login	neutral	normal	The portal rejects my password.
+roaming	neutral	low	No rush, does [service:roaming] include Spain?
+roaming	positive	normal	Thanks for helping me use my phone overseas.
+change_plan	neutral	normal	I want to switch plans [period:today].
+change_plan	positive	low	I appreciate your help. Whenever you can, show me a cheaper package.
+hotspot	negative	normal	I'm annoyed my laptop cannot see my [service:hotspot].
+hotspot	neutral	normal	Tethering stopped [period:for two days].
+voicemail	neutral	normal	I can't play the [service:voicemail] recording.
+voicemail	negative	normal	It is frustrating that callers cannot leave a message.
+wifi	neutral	normal	Does [service:Wi-Fi calling] work on [device:Android]?
+wifi	positive	low	Thanks! No rush, can I make calls over my wireless router?
+unknown	neutral	normal	What ingredients do I need for pancakes?
+unknown	neutral	normal	I have a question.
